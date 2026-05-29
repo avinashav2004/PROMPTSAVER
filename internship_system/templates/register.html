@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Register</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        *{
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 18% 18%, rgba(255,255,255,0.35), transparent 28%),
+                radial-gradient(circle at 82% 78%, rgba(255,255,255,0.22), transparent 25%),
+                linear-gradient(135deg,#f43f5e,#f59e0b);
+        }
+
+        .auth-card{
+            width: 500px;
+            border: 0;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.22);
+        }
+
+        .brand-circle{
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#f43f5e,#f59e0b);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 0 auto 18px;
+            box-shadow: 0 10px 20px rgba(244,63,94,0.35);
+        }
+
+        .form-control{
+            padding: 13px 15px;
+            border-radius: 12px;
+            border: 1px solid #d8dee9;
+        }
+
+        .form-control:focus{
+            border-color: #f43f5e;
+            box-shadow: 0 0 0 4px rgba(244,63,94,0.15);
+        }
+
+        .btn-register{
+            padding: 13px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg,#f43f5e,#f59e0b);
+            font-weight: bold;
+        }
+
+        .auth-link{
+            color: #f43f5e;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .alert{
+            border-radius: 12px;
+            font-weight: 600;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container d-flex justify-content-center align-items-center"
+     style="height:100vh;">
+
+    <div class="card auth-card p-5">
+
+        <div class="brand-circle">
+            PF
+        </div>
+
+        <h2 class="text-center fw-bold mb-2">
+            Register
+        </h2>
+
+        <p class="text-center text-secondary mb-4">
+            Create your PromptForge account
+        </p>
+
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} mb-3">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <form method="post">
+            {% csrf_token %}
+
+        <label class="form-label fw-semibold">
+            Full Name
+        </label>
+
+        <input type="text"
+               class="form-control mb-3"
+               name="fullname"
+               placeholder="Full Name"
+               required>
+
+        <label class="form-label fw-semibold">
+            Email
+        </label>
+
+        <input type="email"
+               class="form-control mb-3"
+               name="email"
+               placeholder="Email"
+               required>
+
+        <label class="form-label fw-semibold">
+            Password
+        </label>
+
+        <input type="password"
+               class="form-control mb-3"
+               name="password"
+               placeholder="Password"
+               required>
+
+        <button type="submit"
+                class="btn btn-primary btn-register w-100 mt-2">
+            Register
+        </button>
+
+        </form>
+
+        <p class="text-center text-secondary mt-4 mb-0">
+            Already registered?
+            <a href="{% url 'login' %}" class="auth-link">Login</a>
+        </p>
+
+    </div>
+
+</div>
+</body>
+</html>

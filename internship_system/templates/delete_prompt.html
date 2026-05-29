@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptForge | Delete Prompt</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 18%, rgba(255,255,255,0.32), transparent 27%),
+                radial-gradient(circle at 85% 78%, rgba(255,255,255,0.18), transparent 24%),
+                linear-gradient(135deg,#dc2626,#f97316);
+            color: #111827;
+        }
+
+        .navbar{
+            padding: 22px 0;
+        }
+
+        .navbar-brand,
+        .nav-btn{
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navbar-brand{
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+        }
+
+        .logo-mark{
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#ffffff,#fee2e2);
+            color: #b91c1c;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .logo-mark::after{
+            content: "";
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #f59e0b;
+        }
+
+        .nav-btn{
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.16);
+        }
+
+        .page-wrap{
+            min-height: calc(100vh - 90px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 15px;
+        }
+
+        .delete-card{
+            width: min(650px, 100%);
+            border: 0;
+            border-radius: 28px;
+            background: rgba(255,255,255,0.96);
+            box-shadow: 0 22px 55px rgba(0,0,0,0.24);
+            padding: 50px 42px;
+            text-align: center;
+        }
+
+        .delete-icon{
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: #fee2e2;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: bold;
+            margin: 0 auto 22px;
+        }
+
+        h1{
+            color: #991b1b;
+            font-weight: bold;
+        }
+
+        .subtitle{
+            color: #64748b;
+            font-size: 17px;
+            line-height: 1.6;
+            margin: 18px 0 30px;
+        }
+
+        .prompt-preview{
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .prompt-preview strong{
+            color: #9a3412;
+        }
+
+        .btn-delete{
+            padding: 13px 26px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg,#dc2626,#f97316);
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-cancel{
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <span class="logo-mark">PF</span>
+            <span>PromptForge</span>
+        </a>
+
+        <a href="{% url 'dashboard' %}" class="nav-btn">
+            Dashboard
+        </a>
+    </div>
+</nav>
+
+<div class="page-wrap">
+    <div class="delete-card">
+        <div class="delete-icon">
+            !
+        </div>
+
+        <h1>
+            Delete Prompt
+        </h1>
+
+        <p class="subtitle">
+            Please confirm before deleting this prompt. This action cannot be undone.
+        </p>
+
+        <div class="prompt-preview">
+            <strong>Prompt:</strong>
+            {{ prompt.title }}
+            <br>
+            <strong>Category:</strong>
+            {{ prompt.category }}
+            <br>
+            <strong>Content:</strong>
+            {{ prompt.content }}
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-delete">
+                    Yes, Delete
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

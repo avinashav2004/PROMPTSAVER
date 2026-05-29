@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptForge | Edit Prompt</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 16% 18%, rgba(255,255,255,0.32), transparent 27%),
+                radial-gradient(circle at 84% 78%, rgba(255,255,255,0.18), transparent 24%),
+                linear-gradient(135deg,#0f766e,#2563eb);
+            color: #111827;
+        }
+
+        .navbar{
+            padding: 22px 0;
+        }
+
+        .navbar-brand,
+        .nav-btn{
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navbar-brand{
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+        }
+
+        .logo-mark{
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#ffffff,#ccfbf1);
+            color: #0f766e;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .logo-mark::after{
+            content: "";
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #f59e0b;
+        }
+
+        .nav-btn{
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.16);
+        }
+
+        .page-wrap{
+            min-height: calc(100vh - 90px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 15px;
+        }
+
+        .prompt-card{
+            width: min(820px, 100%);
+            border: 0;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.96);
+            box-shadow: 0 22px 55px rgba(0,0,0,0.24);
+            padding: 45px;
+        }
+
+        .edit-head{
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .icon-circle{
+            width: 72px;
+            height: 72px;
+            min-width: 72px;
+            border-radius: 20px;
+            background: linear-gradient(135deg,#0f766e,#2563eb);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+            box-shadow: 0 14px 28px rgba(37,99,235,0.28);
+        }
+
+        h1{
+            color: #0f766e;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .subtitle{
+            color: #64748b;
+            margin: 6px 0 0;
+        }
+
+        .form-control{
+            padding: 13px 15px;
+            border-radius: 12px;
+            border: 1px solid #d8dee9;
+        }
+
+        .form-control:focus{
+            border-color: #0f766e;
+            box-shadow: 0 0 0 4px rgba(15,118,110,0.15);
+        }
+
+        textarea{
+            resize: none;
+        }
+
+        .btn-update{
+            padding: 13px 26px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg,#0f766e,#2563eb);
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-back{
+            padding: 13px 26px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .alert{
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 640px){
+            .prompt-card{
+                padding: 30px 22px;
+            }
+
+            .edit-head{
+                display: block;
+            }
+
+            .icon-circle{
+                margin-bottom: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <span class="logo-mark">PF</span>
+            <span>PromptForge</span>
+        </a>
+
+        <a href="{% url 'dashboard' %}" class="nav-btn">
+            Dashboard
+        </a>
+    </div>
+</nav>
+
+<div class="page-wrap">
+    <div class="prompt-card">
+        <div class="edit-head">
+            <div class="icon-circle">
+                PF
+            </div>
+
+            <div>
+                <h1>
+                    Edit Prompt
+                </h1>
+
+                <p class="subtitle">
+                    Update the title, category, or content of your saved prompt.
+                </p>
+            </div>
+        </div>
+
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} mb-3">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label class="form-label fw-semibold">
+                Prompt Title
+            </label>
+
+            <input type="text"
+                   class="form-control mb-3"
+                   name="title"
+                   value="{{ prompt.title }}"
+                   required>
+
+            <label class="form-label fw-semibold">
+                Category
+            </label>
+
+            <input type="text"
+                   class="form-control mb-3"
+                   name="category"
+                   value="{{ prompt.category }}"
+                   required>
+
+            <label class="form-label fw-semibold">
+                Prompt
+            </label>
+
+            <textarea rows="6"
+                      class="form-control mb-4"
+                      name="content"
+                      required>{{ prompt.content }}</textarea>
+
+            <div class="d-flex gap-3 flex-wrap">
+                <button type="submit" class="btn btn-update">
+                    Update Prompt
+                </button>
+
+                <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-back">
+                    Back
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptForge | {{ title }}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 14% 18%, rgba(255,255,255,0.28), transparent 27%),
+                radial-gradient(circle at 84% 78%, rgba(255,255,255,0.18), transparent 24%),
+                linear-gradient(135deg,#0f766e,#2563eb);
+            color: #111827;
+        }
+
+        .navbar{
+            padding: 22px 0;
+        }
+
+        .navbar-brand,
+        .nav-btn{
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navbar-brand{
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+        }
+
+        .logo-mark{
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#ffffff,#ccfbf1);
+            color: #0f766e;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .logo-mark::after{
+            content: "";
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #f59e0b;
+        }
+
+        .nav-btn{
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.16);
+            margin-left: 10px;
+        }
+
+        .page{
+            padding: 36px 15px 55px;
+        }
+
+        .page-head,
+        .prompt-card,
+        .empty-box{
+            background: rgba(255,255,255,0.96);
+            box-shadow: 0 22px 55px rgba(0,0,0,0.20);
+        }
+
+        .page-head{
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 24px;
+        }
+
+        .eyebrow{
+            color: #0f766e;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        h1{
+            color: #083344;
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+        }
+
+        .subtitle{
+            color: #64748b;
+            margin: 8px 0 0;
+        }
+
+        .prompt-card{
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+
+        .prompt-top{
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .title{
+            color: #0f766e;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .category{
+            display: inline-block;
+            color: #155e75;
+            background: #cffafe;
+            font-weight: bold;
+            border-radius: 999px;
+            padding: 7px 13px;
+            margin: 0;
+        }
+
+        .content-preview{
+            color: #475569;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+            white-space: pre-wrap;
+        }
+
+        .btn-action{
+            border: 0;
+            border-radius: 12px;
+            padding: 11px 20px;
+            font-weight: 800;
+        }
+
+        .btn-edit-action{
+            color: #3b0764;
+            background: #f3e8ff;
+        }
+
+        .btn-delete-action{
+            color: white;
+            background: linear-gradient(135deg,#dc2626,#f97316);
+        }
+
+        .empty-box{
+            border-radius: 22px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        @media(max-width: 760px){
+            .prompt-top{
+                display: block;
+            }
+
+            .category{
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <span class="logo-mark">PF</span>
+            <span>PromptForge</span>
+        </a>
+
+        <div>
+            <a href="{% url 'dashboard' %}" class="nav-btn">Dashboard</a>
+            <a href="{% url 'home' %}" class="nav-btn">Home</a>
+        </div>
+    </div>
+</nav>
+
+<main class="page">
+    <div class="container">
+        <div class="page-head">
+            <div class="eyebrow">
+                My Prompts
+            </div>
+
+            <h1 class="mb-0">
+                {{ title }}
+            </h1>
+
+            <p class="subtitle">
+                {{ description }}
+            </p>
+        </div>
+
+        {% for prompt in prompts %}
+            <div class="prompt-card">
+                <div class="prompt-top">
+                    <div class="title">
+                        {{ prompt.title }}
+                    </div>
+
+                    <p class="category">
+                        {{ prompt.category }}
+                    </p>
+                </div>
+
+                <div class="content-preview">
+                    {{ prompt.content|truncatechars:260 }}
+                </div>
+
+                {% if mode == 'edit' %}
+                    <a href="{% url 'edit_prompt_detail' prompt.id %}"
+                       class="btn btn-action btn-edit-action">
+                        Edit This Prompt
+                    </a>
+                {% else %}
+                    <a href="{% url 'delete_prompt_detail' prompt.id %}"
+                       class="btn btn-action btn-delete-action">
+                        Delete This Prompt
+                    </a>
+                {% endif %}
+            </div>
+        {% empty %}
+            <div class="empty-box">
+                <h3>No prompts found.</h3>
+                <p class="text-secondary mb-4">
+                    Add a prompt first, then you can {{ mode }} it here.
+                </p>
+                <a href="{% url 'add_prompt' %}" class="btn btn-primary">
+                    Add Prompt
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptForge | View Prompts</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        *{
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            background:
+                linear-gradient(135deg, rgba(8,47,73,0.94), rgba(13,148,136,0.82)),
+                #eef6f7;
+            color: #111827;
+        }
+
+        .navbar{
+            padding: 22px 0;
+        }
+
+        .navbar-brand,
+        .nav-btn{
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navbar-brand{
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+        }
+
+        .logo-mark{
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#ffffff,#ccfbf1);
+            color: #0f766e;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .logo-mark::after{
+            content: "";
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #f59e0b;
+        }
+
+        .nav-btn{
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.18);
+            margin-left: 10px;
+            transition: 0.25s ease;
+        }
+
+        .nav-btn:hover{
+            color: white;
+            background: rgba(255,255,255,0.28);
+        }
+
+        .page{
+            padding: 36px 15px 55px;
+        }
+
+        .page-head{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+            padding: 30px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.94);
+            box-shadow: 0 22px 55px rgba(0,0,0,0.18);
+        }
+
+        .eyebrow{
+            color: #0f766e;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .page-head h1{
+            color: #083344;
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+        }
+
+        .page-head p{
+            color: #64748b;
+            margin: 8px 0 0;
+        }
+
+        .search-panel{
+            background: rgba(255,255,255,0.96);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 18px 42px rgba(15,23,42,0.18);
+        }
+
+        .search-row{
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-row .form-control{
+            min-width: 240px;
+            flex: 1;
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .btn-search{
+            border: 0;
+            border-radius: 12px;
+            padding: 12px 20px;
+            color: white;
+            background: linear-gradient(135deg,#0f766e,#2563eb);
+            font-weight: 800;
+        }
+
+        .user-result{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .user-name{
+            color: #083344;
+            font-weight: 800;
+        }
+
+        .user-id{
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .prompt-card{
+            background: rgba(255,255,255,0.96);
+            padding: 26px;
+            border-radius: 20px;
+            box-shadow: 0 18px 42px rgba(15,23,42,0.18);
+            margin-bottom: 22px;
+            border: 1px solid rgba(255,255,255,0.55);
+            transition: 0.25s ease;
+        }
+
+        .prompt-card:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 24px 50px rgba(15,23,42,0.22);
+        }
+
+        .prompt-top{
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+
+        .title{
+            font-size: 24px;
+            font-weight: bold;
+            color: #0f766e;
+        }
+
+        .owner{
+            color: #64748b;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .category{
+            display: inline-block;
+            color: #155e75;
+            background: #cffafe;
+            font-weight: bold;
+            border-radius: 999px;
+            padding: 7px 13px;
+            margin: 0;
+        }
+
+        textarea{
+            resize: none;
+            border: 1px solid #d8dee9;
+            border-radius: 16px;
+            padding: 16px;
+            background: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .action-row{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .action-row .btn,
+        .hero-add{
+            border: 0;
+            border-radius: 12px;
+            padding: 11px 20px;
+            font-weight: 800;
+        }
+
+        .hero-add,
+        .btn-copy{
+            color: white;
+            background: linear-gradient(135deg,#0f766e,#2563eb);
+        }
+
+        .btn-edit{
+            color: #3b0764;
+            background: #f3e8ff;
+        }
+
+        .btn-delete{
+            color: white;
+            background: linear-gradient(135deg,#dc2626,#f97316);
+        }
+
+        .btn-follow{
+            color: white;
+            background: linear-gradient(135deg,#16a34a,#2563eb);
+            border: 0;
+            border-radius: 12px;
+            padding: 10px 18px;
+            font-weight: 800;
+        }
+
+        .btn-unfollow{
+            color: #991b1b;
+            background: #fee2e2;
+            border: 0;
+            border-radius: 12px;
+            padding: 10px 18px;
+            font-weight: 800;
+        }
+
+        .empty-box{
+            background: rgba(255,255,255,0.96);
+            border-radius: 22px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 18px 42px rgba(15,23,42,0.18);
+        }
+
+        .alert{
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 760px){
+            .page-head,
+            .prompt-top{
+                display: block;
+            }
+
+            .page-head{
+                padding: 24px;
+            }
+
+            .hero-add{
+                margin-top: 18px;
+            }
+
+            .category{
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<nav class="navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="{% url 'home' %}" class="navbar-brand">
+            <span class="logo-mark">PF</span>
+            <span>PromptForge</span>
+        </a>
+
+        <div>
+            <a href="{% url 'add_prompt' %}" class="nav-btn">Add Prompt</a>
+            <a href="{% url 'edit_prompt' %}" class="nav-btn">Edit Prompt</a>
+            <a href="{% url 'delete_prompt' %}" class="nav-btn">Delete Prompt</a>
+            <a href="{% url 'home' %}" class="nav-btn">Home</a>
+        </div>
+    </div>
+</nav>
+
+<main class="page">
+    <div class="container">
+        <div class="page-head">
+            <div>
+                <div class="eyebrow">
+                    Shared Library
+                </div>
+
+                <h1 class="mb-0">
+                    Explore Prompts
+                </h1>
+
+                <p>
+                    Browse and copy prompts from everyone. Edit and delete stay limited to your own prompts.
+                </p>
+            </div>
+
+            <a href="{% url 'add_prompt' %}" class="btn hero-add">
+                Add New Prompt
+            </a>
+        </div>
+
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} mb-3">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        <section class="search-panel">
+            <form method="get" action="{% url 'dashboard' %}" class="search-row">
+                <input type="search"
+                       class="form-control"
+                       name="q"
+                       value="{{ query }}"
+                       placeholder="Search user by ID, email, or name">
+
+                <button type="submit" class="btn-search">
+                    Search Users
+                </button>
+            </form>
+
+            {% if query %}
+                <div class="mt-3">
+                    {% for user in users %}
+                        <div class="user-result">
+                            <div>
+                                <div class="user-name">
+                                    {{ user.first_name|default:user.email|default:user.username }}
+                                </div>
+                                <div class="user-id">
+                                    ID: {{ user.id }} | {{ user.email|default:user.username }}
+                                </div>
+                            </div>
+
+                            {% if user.id in following_ids %}
+                                <form method="post" action="{% url 'unfollow_user' user.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    <button type="submit" class="btn-unfollow">
+                                        Unfollow
+                                    </button>
+                                </form>
+                            {% else %}
+                                <form method="post" action="{% url 'follow_user' user.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                    <button type="submit" class="btn-follow">
+                                        Follow
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    {% empty %}
+                        <p class="text-secondary mt-3 mb-0">
+                            No users found for "{{ query }}".
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </section>
+
+        {% for prompt in prompts %}
+            <div class="prompt-card">
+                <div class="prompt-top">
+                    <div>
+                        <div class="title">
+                            {{ prompt.title }}
+                        </div>
+
+                        <div class="owner">
+                            By {{ prompt.user.first_name|default:prompt.user.email|default:prompt.user.username }}
+                            | ID: {{ prompt.user.id }}
+                            | {{ prompt.user.email|default:prompt.user.username }}
+                        </div>
+                    </div>
+
+                    <p class="category">
+                        {{ prompt.category }}
+                    </p>
+                </div>
+
+                <textarea class="form-control mb-3"
+                          data-role="prompt-content"
+                          rows="5"
+                          readonly>{{ prompt.content }}</textarea>
+
+                <div class="action-row">
+                    <button class="btn btn-copy copy-btn"
+                            type="button">
+                        Copy
+                    </button>
+
+                    {% if prompt.user_id == request.user.id %}
+                        <a href="{% url 'edit_prompt_detail' prompt.id %}"
+                           class="btn btn-edit">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_prompt_detail' prompt.id %}"
+                           class="btn btn-delete">
+                            Delete
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <div class="empty-box">
+                <h3>No prompts added yet.</h3>
+                <p class="text-secondary mb-4">
+                    Add the first prompt and it will appear in the shared library.
+                </p>
+                <a href="{% url 'add_prompt' %}" class="btn btn-primary">
+                    Add Prompt
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</main>
+
+<script>
+    document.querySelectorAll(".copy-btn").forEach(function(button){
+        button.addEventListener("click", function(){
+            const card = button.closest(".prompt-card");
+            const promptText = card.querySelector('[data-role="prompt-content"]').value;
+
+            navigator.clipboard.writeText(promptText).then(function(){
+                alert("Prompt copied");
+            });
+        });
+    });
+</script>
+</body>
+</html>

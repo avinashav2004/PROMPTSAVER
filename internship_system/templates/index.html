@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>PromptForge</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255,255,255,0.35), transparent 26%),
+                radial-gradient(circle at 88% 78%, rgba(255,255,255,0.2), transparent 24%),
+                linear-gradient(135deg,#2563eb,#16a34a);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .navbar{
+            padding: 22px 0;
+        }
+
+        .navbar-brand{
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo-mark{
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#ffffff,#ccfbf1);
+            color: #0f766e;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+            font-size: 22px;
+            line-height: 1;
+        }
+
+        .logo-mark::after{
+            content: "";
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #f59e0b;
+        }
+
+        .nav-link-btn{
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 18px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.16);
+        }
+
+        .hero{
+            min-height: calc(100vh - 90px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 15px;
+        }
+
+        .hero-box{
+            background: rgba(255,255,255,0.96);
+            color: black;
+            padding: 60px;
+            border-radius: 28px;
+            width: min(850px, 100%);
+            box-shadow: 0 22px 55px rgba(0,0,0,0.24);
+        }
+
+        .badge-title{
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 50px;
+            color: #166534;
+            background: #dcfce7;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        h1{
+            font-size: 56px;
+            color: #1d4ed8;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        p{
+            margin-top: 20px;
+            font-size: 20px;
+            color: gray;
+        }
+
+        .btn{
+            padding: 13px 28px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .btn-primary{
+            background: linear-gradient(135deg,#2563eb,#16a34a);
+            border: 0;
+        }
+
+        .feature-row{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .feature-box{
+            padding: 18px;
+            border-radius: 16px;
+            background: #f8fafc;
+            color: #334155;
+            font-weight: bold;
+        }
+
+        @media(max-width: 700px){
+            h1{
+                font-size: 38px;
+            }
+
+            .hero-box{
+                padding: 35px 22px;
+            }
+
+            .feature-row{
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="{% url 'index' %}" class="navbar-brand">
+            <span class="logo-mark">PF</span>
+            <span>PromptForge</span>
+        </a>
+
+        <div>
+            <a href="{% url 'login' %}" class="nav-link-btn">Login</a>
+            <a href="{% url 'register' %}" class="nav-link-btn">Register</a>
+        </div>
+    </div>
+</nav>
+
+<div class="hero">
+
+    <div class="hero-box">
+
+        <span class="badge-title">
+            Smart Prompt Manager
+        </span>
+
+        <h1>
+            Save & Organize AI Prompts
+        </h1>
+
+        <p>
+            Store your AI prompts beautifully in one place.
+        </p>
+
+        <a href="{% url 'login' %}"
+           class="btn btn-primary">
+            Login
+        </a>
+
+        <a href="{% url 'register' %}"
+           class="btn btn-dark">
+            Register
+        </a>
+
+        <div class="feature-row">
+            <div class="feature-box">Add Prompts</div>
+            <div class="feature-box">Edit Prompts</div>
+            <div class="feature-box">Delete Prompts</div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
